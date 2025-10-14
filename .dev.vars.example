@@ -1,0 +1,10 @@
+# Environment Variables for Local Development
+# Copy this file to .dev.vars and set your own values
+
+# Email sender information
+SENDER_NAME=Contact Mail Sender
+SENDER_ADDR=your-sender@example.com
+
+# Email recipient information
+RECIPIENT_NAME=Contact Mail Recipient
+RECIPIENT_ADDR=your-recipient@example.com
