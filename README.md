@@ -82,6 +82,18 @@ Or configure via wrangler.toml of the Worker you want to monitor:
 service = "tail-worker"  # Name of this Tail Worker
 ```
 
+Or wrangler.jsonc:
+
+```json
+{
+    "tail_consumers": [
+        {
+            "service": "tail-worker"
+        }
+    ]
+}
+```
+
 Or use the Cloudflare Dashboard:
 
 1.  Go to Workers & Pages
@@ -116,17 +128,14 @@ The worker monitors various error outcomes:
 ## Example Email Alert
 
 ```
-Subject: CRITICAL ALERT: 2 Worker Error(s) Detected
+Subject: CRITICAL ALERT: 1 Worker Error(s) Detected
 
 Worker 実行中に以下のエラーが検出されました:
 
-[WORKER ERROR] Script: my-worker, Outcome: exception
-Exception: TypeError: Cannot read property 'foo' of undefined
+[WORKER ERROR] Script: producer-worker-name, Outcome: exception
+Exception: ReferenceError: undefined_value is not defined
 Stack:
-  at handler (index.js:10:5)
-  at async fetch (runtime.js:123:3)
----
-[WORKER ERROR] Script: another-worker, Outcome: exceededCpu
+    at Object.fetch (index.js:4:17)
 ```
 
 ## Environment Types
